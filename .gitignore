@@ -21,6 +21,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# The Python "lib/" rule above must not hide the frontend source helpers (api client, Supabase client).
+!frontend/src/lib/
 lib64/
 parts/
 sdist/
