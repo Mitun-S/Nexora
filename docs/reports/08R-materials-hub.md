@@ -98,7 +98,7 @@ Nothing was uploaded into your account during verification.
 - My Learning's grouped *semester-wise structure* is not part of this stage's amendment; it is carried forward (see HUB_TRACKER).
 
 ## Commit & push
-`9a882ab` feat(materials): 08R … — pushed to `origin/feature/nexora-development`; remote hash confirmed.
+`8215dfa` feat(materials): 08R … — pushed to `origin/feature/nexora-development`; remote hash confirmed.
 
 ## 08R follow-up fixes (2026-11-17)
 **1. Every upload failed ("An unexpected error occurred")**

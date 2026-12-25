@@ -89,7 +89,7 @@ No database change. No new package. No download.
 | Frontend typecheck, lint, build | passed |
 | Backend pytest | 452 passed |
 | Backend ruff (backend + ml) | passed |
-| CI on GitHub | passed (run 48531226507, commit `6c58560`) |
+| CI on GitHub | passed (run 48531226507, commit `6a220df`) |
 
 ## Limitations
 - **Not checked in the browser yet.** The preview opened at the sign-in page. There is no test account
@@ -107,4 +107,4 @@ No database change. No new package. No download.
 2. Nothing else. No download, no SQL, no setting.
 
 ## Commit
-Code: `6c58560` (pushed, remote hash confirmed). This report and the tracker: the docs commit after it.
+Code: `6a220df` (pushed, remote hash confirmed). This report and the tracker: the docs commit after it.

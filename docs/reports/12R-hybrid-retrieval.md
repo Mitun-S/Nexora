@@ -131,11 +131,11 @@ Five regression tests added (`backend/tests/test_rag.py`: 20 tests). Backend **2
 typecheck, lint and build pass. The evaluation numbers are unchanged: none of these paths are part of what it
 measures.
 
-Commits: `c4c9857` (only the removal of the old meaning-only search: a failed `git add` left the rest out) and
-`bc2db82` (the stage), both pushed; this review is a separate `fix(rag)` commit.
+Commits: `c09caf2` (only the removal of the old meaning-only search: a failed `git add` left the rest out) and
+`8a3aef3` (the stage), both pushed; this review is a separate `fix(rag)` commit.
 
 ## Review of 11R (done first in this session)
-Ten problems found by a second review were fixed and pushed as `86bdd6d` (see the 11R report, "Review 2"):
+Ten problems found by a second review were fixed and pushed as `16ee753` (see the 11R report, "Review 2"):
 - lost re-tags while a job ran;
 - the 1000-row limit on large textbooks;
 - endless re-indexing;

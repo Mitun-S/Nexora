@@ -201,5 +201,5 @@ rejected by rules 4 above and told to the model.
 
 ## Commit
 
-`feat(practice): 15R adaptive assessment engine` — commit `b7621ee`, pushed to
+`feat(practice): 15R adaptive assessment engine` — commit `f6f0b6d`, pushed to
 `origin/feature/nexora-development` (remote hash confirmed identical).

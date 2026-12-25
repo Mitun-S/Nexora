@@ -1,142 +1,154 @@
-# NEXORA — AI-Powered Personalized Learning and Knowledge Workspace
+# Nexora
 
-[![Milestone](https://img.shields.io/badge/Milestone-02%20Foundation-2F6DB5)](PROJECT_RULES.md)
-[![Python](https://img.shields.io/badge/Python-3.12.16-blue)](https://www.python.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-26.8.1-green)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite%20%7C%20TypeScript-61DAFB)](frontend/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688)](backend/)
+[![CI](https://github.com/Mitun-S/Nexora/actions/workflows/ci.yml/badge.svg)](https://github.com/Mitun-S/Nexora/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-2F6DB5)
+![React 18](https://img.shields.io/badge/React-18-2F6DB5)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-2F6DB5)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20pgvector-2F6DB5)
 
----
+**From syllabus gap to exam ready.** Nexora shows a student which syllabus topic is weak and why, lets them fix it by
+doing, then checks that they can solve it alone. It works in English, Tamil and Telugu.
 
-## 1. Product Overview
+## How it works
 
-**NEXORA** is a next-generation educational platform designed to convert a student's own learning materials into an interactive, grounded, and personalized knowledge workspace. Rather than interacting with a generic AI chatbot or static textbook notes, students upload their syllabus, lecture notes, textbook chapters, and problem sets to establish an active, contextual academic workspace.
+1. **Find.** The Gap Map lists every syllabus topic with one reason it is weak: no notes, not practised, getting it
+   wrong, fading, or right only with help.
+2. **Fix.** In the subnetting lab, *Run My Mistake* runs the student's own wrong answer until it breaks, names the
+   mistake and lets them correct it.
+3. **Prove.** A topic turns green only after a different question is solved without help at least 2 days later.
 
-### Core Capabilities (Target Architecture)
-- **Document-Grounded Knowledge Engine:** Ingestion of PDFs, Word documents, PowerPoint presentations, and scanned notes with structure-aware chunking and OCR.
-- **Academic Context Isolation:** Workspaces isolated by the composite tuple: `(User UUID, Academic Level, Educational Board, Subject)`.
-- **Personalized AI Tutor:** Interactive discussions strictly grounded in the student's materials with mandatory page and chapter source citations.
-- **Contextual Study Notes:** Automated synthesis of structured markdown notes featuring high-fidelity KaTeX mathematical rendering.
-- **Interactive Practice & Assessments:** Concept checks, short-answer questions, and problem derivations derived directly from the student's materials.
-- **Interactive Science & Math Labs:** Modular simulations embedded directly into academic learning modules.
-- **Permanent Light-Blue Visual Identity:** Accessible, professional design system built on `#F3F8FF` and `#FFFFFF` surfaces.
+Example: a student picks `/26` for 63 computers. The lab hands out addresses one by one. Computer 63 gets
+`192.168.10.63`, the broadcast address, and fails. The student moves to `/25` and all 63 connect.
 
----
+The Gap Map and the subnetting lab use no AI. Tested code works out every result, and the server checks it again.
 
-## 2. Technology Stack
+## Features
 
-| Layer | Technologies |
+| Hub | What it does |
 |---|---|
-| **Frontend** | React 18+, Vite, TypeScript, Tailwind CSS, Lucide React, KaTeX |
-| **Backend** | Python 3.12, FastAPI, Pydantic v2 Settings, Uvicorn, Pytest, HTTPX, Ruff |
-| **Database & Vector** | Supabase PostgreSQL + `pgvector` (HNSW indexing) *(Configured in MP03)* |
-| **Storage** | Private Supabase Storage (`nexora-documents` bucket) *(Configured in MP04)* |
-| **Identity & Auth** | Supabase Auth (Google OAuth 2.0 + Email/Password unified identity) *(Configured in MP03)* |
-| **Environment** | Windows 11, Conda (`nexora-ai` environment), Node.js v26.8.1, npm 11.19.0 |
+| Syllabus | Subjects, units and topics, from official lists or the student's own syllabus file |
+| My files | Upload PDF, Word, PowerPoint and images; see which topics each file covers |
+| Gap Map | The reason each topic is weak and one next step |
+| Labs | 21 interactive labs in physics, chemistry, maths, computer science, data, AI and engineering |
+| Practice | Checked questions at four levels, marked with reasons, with a report button |
+| AI Tutor | Answers cited to the exact page or slide |
+| Revision | Flashcards timed with FSRS spaced repetition |
+| Articles and notes | Topic articles at four levels, and the student's own notes |
+| Pathways | What to learn next, with maps of how topics connect |
+| Progress | Activity, mastery, and marks alone against marks with help |
 
----
+## Measured results
 
-## 3. Repository Architecture
+| What | Result | Source |
+|---|---|---|
+| Broken practice questions stopped | 99.5% (99.2% of good ones kept) | [practice_quality](ml/practice_quality) |
+| Tamil question finds the right English page in the top 3 | 90 of 100 | [retrieval_tune](ml/retrieval_tune) |
+| Telugu question finds the right English page in the top 3 | 91 of 100 | [retrieval_tune](ml/retrieval_tune) |
+| Text level model, new passages labelled correctly | 89% | [level_classifier](ml/level_classifier) |
+| Subnetting engine against Python's `ipaddress` | all 4,418 cases match | [subnetCases.json](frontend/src/features/labs/engine/subnetCases.json) |
 
-Nexora is structured as a decoupled full-stack monorepo:
+These come from public or prepared test sets, not from a classroom. Every model in use is listed in
+[ml/registry.json](ml/registry.json).
+
+## Limits
+
+- We have not proved that students learn more. A classmate test is the next step.
+- Run My Mistake works for subnetting only.
+- Matching files to topics was tested on one real slide deck, so the student confirms the links.
+- "Alone" means no help was used inside Nexora. Help from outside cannot be seen.
+- Tamil and Telugu texts have not been checked by a native speaker.
+
+## Tech stack
+
+| Layer | Used |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query |
+| Backend | Python 3.12, FastAPI, Pydantic, a background worker |
+| Database | Supabase: Postgres with row level security, pgvector, PGroonga, private file storage |
+| Sign-in | Supabase Auth with Google and email |
+| Language models in the app | Groq, Gemini and Sarvam, with Ollama as a local fallback |
+| Own models | PyTorch, scikit-learn and XGBoost |
+
+## Run it locally
+
+You need Python 3.12, Node.js 24 or later, and a Supabase project.
+
+**1. Get the code**
+
+```powershell
+git clone https://github.com/Mitun-S/Nexora.git
+cd Nexora
+```
+
+**2. Add your keys.** Copy the two example files and fill them in. Never commit the copies.
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env.local
+```
+
+[docs/API_INTEGRATIONS.md](docs/API_INTEGRATIONS.md) says where each key comes from.
+
+**3. Set up the database.** Apply the files in `supabase/migrations/` to your Supabase project, oldest first.
+
+**4. Start the backend**
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev,ml,ocr]"
+python -m uvicorn app.main:app --port 8000
+```
+
+**5. Start the frontend** in a second terminal
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The API pages are at `http://localhost:8000/docs`.
+
+Trained model weights and datasets are not in this repository. Scripts in `ml/` rebuild them, and `NEXORA_DATA_DIR`
+sets where they are kept.
+
+To run the whole app with Docker, see [docs/release/RUNBOOK.md](docs/release/RUNBOOK.md).
+
+## Tests
+
+```powershell
+cd backend; python -m ruff check . ../ml; python -m pytest -q
+```
+
+```powershell
+cd frontend; npm run typecheck; npm run lint; npm test; npm run build
+```
+
+The same checks run on GitHub for every push and pull request.
+
+## Project layout
 
 ```text
-nexora-ai-learning-platform/
-├── frontend/             # React + Vite + TypeScript application
-│   ├── src/
-│   │   ├── app/          # App root, routing, entry point
-│   │   ├── components/   # Reusable UI & layout elements
-│   │   ├── services/     # Centralized API client & Supabase connector
-│   │   ├── styles/       # CSS tokens (permanent light-blue theme)
-│   │   └── types/        # TypeScript interfaces matching backend schemas
-│   ├── vite.config.ts    # Vite configuration with /api development proxy
-│   └── package.json      # Frontend dependencies & scripts
-│
-├── backend/              # FastAPI Python backend application
-│   ├── app/
-│   │   ├── api/v1/       # Versioned API routes (health, auth, etc.)
-│   │   ├── core/         # Pydantic Settings & application configuration
-│   │   └── main.py       # FastAPI application entry point
-│   ├── tests/            # Pytest test suites (unit & integration)
-│   └── pyproject.toml    # Backend dependencies & tools configuration
-│
-├── docs/                 # Architectural, design, and setup documentation
-├── scripts/windows/      # Automated PowerShell helper scripts
-├── .gitignore            # Secret & artifact protection
-├── .editorconfig         # Code formatting standard
-└── PROJECT_RULES.md      # Permanent engineering rules & governance
+backend/     FastAPI app, background worker and tests
+frontend/    React app, labs and tests
+ml/          training and evaluation scripts, with saved reports
+supabase/    database migrations, official subject lists, isolation test
+deploy/      Docker and nginx settings
+docs/        architecture, security, release guides and build reports
+scripts/     Windows helper scripts
 ```
 
----
+Start with [system architecture](docs/SYSTEM_ARCHITECTURE.md), [search and answers](docs/AI_RAG_ARCHITECTURE.md),
+[database design](docs/DATABASE_DESIGN.md) and [security](docs/SECURITY_ARCHITECTURE.md).
 
-## 4. Local Development Setup (Windows / PowerShell)
+## Privacy and security
 
-### Prerequisites
-1. **Node.js:** v26.8.1 or later (`node --version`).
-2. **Anaconda / Miniconda:** Python 3.12 environment named `nexora-ai`.
-3. **Git:** Initialized repository.
+Each student sees only their own data, enforced by row level security in the database. Files are private and opened
+with short-lived links. Students can export their data or delete their account. Secret keys stay on the server.
 
-### Quick Start with Helper Scripts
+## Contributors
 
-Run the environment validation script to confirm all dependencies:
-```powershell
-.\scripts\windows\check-environment.ps1
-```
-
-Start the FastAPI backend:
-```powershell
-.\scripts\windows\run-backend.ps1
-```
-*Backend API available at: `http://localhost:8000` (Docs at `/docs`, Health at `/api/v1/health`)*
-
-Start the Vite frontend development server:
-```powershell
-.\scripts\windows\run-frontend.ps1
-```
-*Frontend interface available at: `http://localhost:5173`*
-
----
-
-## 5. Development and Testing Commands
-
-### Backend Verification
-From `backend/`:
-```powershell
-# Run linting with Ruff
-python -m ruff check .
-
-# Run test suite with pytest
-python -m pytest -v
-```
-
-### Frontend Verification
-From `frontend/`:
-```powershell
-# Run ESLint
-npm run lint
-
-# Run TypeScript typecheck
-npm run typecheck
-
-# Run unit tests with Vitest
-npm run test
-
-# Build production bundle
-npm run build
-```
-
----
-
-## 6. Current Implementation Status
-
-- [x] **Milestone 01:** Complete Requirement Audit, Environment Validation & Architectural Blueprint (Strict Read-Only).
-- [x] **Milestone 02:** Clean Project Foundation, Full-Stack Infrastructure & Application Shell (Current).
-- [ ] **Milestone 03:** Identity, Supabase Database Persistence & Security (Next).
-- [ ] **Milestone 04:** Educational Document Ingestion, OCR & Vector Indexing Engine.
-- [ ] **Milestone 05:** Document-Grounded RAG & AI Tutor Engine.
-- [ ] **Milestone 06:** Learning Experience Modules (Notes, Practice, Labs).
-- [ ] **Milestone 07:** Full Application Integration & Responsive Light-Blue UX.
-- [ ] **Milestone 08:** Security Hardening, Production Optimization & Launch.
-
-Refer to [`PROJECT_RULES.md`](PROJECT_RULES.md) for permanent engineering rules and governance.
-
+- [Mitun.S](https://github.com/Mitun-S)
+- [Arjhun](https://github.com/vkarjhun)

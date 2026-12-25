@@ -61,7 +61,7 @@ No dataset text. Each passage is kept as a set of word numbers (numbers given in
 file), plus the real search scores. That is all the no-repeats step needs, and the original text cannot be read back.
 
 ## Commits
-- `5949af3` build(ci): U1 safety net (pushed, remote hash confirmed)
+- `3fd2215` build(ci): U1 safety net (pushed, remote hash confirmed)
 - CI run 48527258416 on GitHub: **passed** (backend 3 min 54 s, frontend 2 min 47 s). Its Node 20 warning was fixed by moving to checkout v5, setup-node v5, setup-python v6 in the docs commit
 
 ## Limitations
