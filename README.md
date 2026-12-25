@@ -7,13 +7,7 @@ Nexora goes through a student's syllabus topic by topic, says why each weak one 
 
 <p align="center"><a href="https://github.com/Mitun-S/Nexora/actions/workflows/ci.yml"><img src="https://github.com/Mitun-S/Nexora/actions/workflows/ci.yml/badge.svg" alt="Test status"></a></p>
 
-```mermaid
-flowchart LR
-    F["<b>Find</b><br>which topic is weak<br>and the reason"] --> X["<b>Fix</b><br>run your own mistake<br>until it breaks"]
-    X --> P["<b>Prove</b><br>solve a new question alone<br>at least 2 days later"]
-    P -->|solved| G["Fixed"]
-    P -->|not yet| F
-```
+![The Gap Map: every topic with its reason, and the one to fix first](docs/img/gap-map.png)
 
 ## The problem, in four lines
 
@@ -23,6 +17,14 @@ flowchart LR
 - Many students think in Tamil or Telugu, but their books are in **English**.
 
 Nexora gives one reason for each weak topic and one next step.
+
+```mermaid
+flowchart LR
+    F["<b>Find</b><br>which topic is weak<br>and the reason"] --> X["<b>Fix</b><br>run your own mistake<br>until it breaks"]
+    X --> P["<b>Prove</b><br>solve a new question alone<br>at least 2 days later"]
+    P -->|solved| G["Fixed"]
+    P -->|not yet| F
+```
 
 It is for school and college students who have a syllabus to finish, and for anyone who wants to see how such a tool is built and tested.
 
@@ -35,6 +37,8 @@ It is for school and college students who have a syllabus to finish, and for any
 | **On the web** | Not yet. There is no public website |
 
 ## Use it, step by step
+
+The pictures show the real app with a made-up sample student. The reasons and the lab results are worked out by the app itself.
 
 ### 1. Set up your subjects
 
@@ -60,6 +64,10 @@ Every topic of a subject is listed with one reason and one next step:
 | On the way | Enough answers, not strong yet | Practise |
 | Fixed, Solid | Solved alone on a later day, or strong all along | Nothing |
 
+The same page in Tamil:
+
+![The Gap Map in Tamil](docs/img/gap-map-tamil.png)
+
 ### 4. Run your own mistake
 
 In the subnetting lab you choose a network size, and the lab runs **your** choice.
@@ -69,9 +77,17 @@ In the subnetting lab you choose a network size, and the lab runs **your** choic
 | `/26` | Addresses are handed out one by one. Computer 63 gets `192.168.10.63`, the broadcast address, and fails. The lab names the mistake: you forgot the 2 reserved addresses |
 | `/25` | All 63 connect |
 
+![The lab runs the answer /26 until computer 63 fails, then names the mistake](docs/img/run-my-mistake.png)
+
+Then you move the slider until everybody connects.
+
+![The slider at /25: 63 computers, 126 usable addresses, everyone connects](docs/img/fix.png)
+
 ### 5. Prove it alone
 
 At least 2 days later you get a different question. Solve it without help and the topic turns green. One lucky pick among four options is not enough.
+
+![A new question without help: split a network for 50, 25 and 10 computers](docs/img/prove.png)
 
 ### 6. Use the rest when you need it
 
@@ -84,6 +100,12 @@ At least 2 days later you get a different question. Solve it without help and th
 | Articles and notes | Topic articles at four levels, and your own notes |
 | Pathways | What to learn next, and how topics connect |
 | Progress | Marks alone next to marks with help |
+
+Two of the 21 labs:
+
+| Projectile motion | Resistors in a circuit |
+|---|---|
+| ![A ball in flight with its sideways and upward speed](docs/img/lab-projectile.png) | ![Two resistors in series with the voltage on each](docs/img/lab-circuit.png) |
 
 ## How it works
 
@@ -222,7 +244,7 @@ cd frontend; npm run typecheck; npm run lint; npm test; npm run build
 | `ml/` | Training and test scripts, with their saved reports |
 | `supabase/` | Database changes, official subject lists and the isolation test |
 | `deploy/` | Docker and nginx settings |
-| `docs/` | Architecture, security, release guides and a report for each stage |
+| `docs/` | Architecture, security, release guides, these pictures and a report for each stage |
 | `scripts/` | Windows helper scripts |
 
 ## Data rules we follow
